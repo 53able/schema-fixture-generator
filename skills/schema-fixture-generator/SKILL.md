@@ -78,7 +78,9 @@ node <skill-dir>/scripts/generate.mts json-schema schema.json --count 3
 
 ### 4. 必要なら、それらしい値にする
 
-既定では文字列はランダムな英数字（`"BcdIKpOmsT1Fm"`）になる。バリデーションのテストには十分だが、画面のスクリーンショット、デモ、シードデータには向かない。その場合は overlay を書く。overlay は、生成に使うスキーマ内の JSON Pointer と、そこにマージするスキーマ断片を対応させた JSON ファイルである。
+json-schema-faker がスキーマに沿って JSON 全体を組み立てる。画面のデモなどで氏名や住所を自然な値にしたい場合は、対象フィールドに `faker` または `x-faker` で `@faker-js/faker` のメソッドを指定する。`--locale ja` などで、そのメソッドが使うロケールを選ぶ。
+
+メソッドは生成に使うスキーマに直接書ける。入力ファイルをそのまま使う場合は overlay で指定する。overlay は、スキーマ内の JSON Pointer と、そこにマージするスキーマ断片を対応させた JSON ファイルである。
 
 ```bash
 # まずスキーマと Pointer を確認する

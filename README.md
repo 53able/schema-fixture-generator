@@ -2,7 +2,9 @@
 
 # フェイクデータを生成するエージェントスキル
 
-Zod スキーマや OpenAPI ドキュメントから、[json-schema-faker](https://www.npmjs.com/package/json-schema-faker) で架空のテストデータ（JSON）を生成するエージェントスキル `schema-fixture-generator`。
+Zod スキーマや OpenAPI ドキュメントから架空のテストデータ（JSON）を生成するエージェントスキル `schema-fixture-generator`。
+
+[json-schema-faker](https://www.npmjs.com/package/json-schema-faker) がスキーマに沿って JSON 全体を組み立て、[Faker（`@faker-js/faker`）](https://github.com/faker-js/faker) が指定したフィールドに氏名や住所などの自然な値を生成する。
 
 生成した値はすべて元のスキーマで検証する。検証に通らない値は出力しない。
 
