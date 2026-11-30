@@ -73,7 +73,7 @@ function readDocument(file: string): OpenApiDocument {
   }
   if (!isSchemaNode(document)) throw new UsageError(`${path} is not an OpenAPI document.`);
   if (document.swagger !== undefined) {
-    throw new UsageError("Swagger 2.0 is not supported. Convert the document to OpenAPI 3 first (e.g. `npx swagger2openapi`).");
+    throw new UsageError("Swagger 2.0 is not supported. Convert the document to OpenAPI 3 first (e.g. `npx swagger2openapi@7.0.8 old.yaml -o openapi.yaml`).");
   }
   if (typeof document.openapi !== "string" || !document.openapi.startsWith("3.")) {
     throw new UsageError(`${path} has no "openapi: 3.x" version field.`);
@@ -146,7 +146,7 @@ function describeOperations(document: OpenApiDocument): string[] {
 function rejectExternalRef(node: SchemaNode): void {
   if (typeof node.$ref === "string" && !node.$ref.startsWith("#")) {
     throw new UsageError(
-      `External $ref "${node.$ref}" is not supported. Bundle the document into one file first (e.g. \`npx @redocly/cli bundle\`).`,
+      `External $ref "${node.$ref}" is not supported. Bundle the document into one file first (e.g. \`npx @redocly/cli@2.85.0 bundle openapi.yaml -o bundled.yaml\`).`,
     );
   }
 }

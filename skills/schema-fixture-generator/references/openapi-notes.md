@@ -41,6 +41,6 @@ OpenAPI 3.1 のスキーマは JSON Schema 2020-12 なので、そのまま使�
 
 ## 非対応
 
-- **Swagger 2.0**: 先に変換する。例: `npx swagger2openapi old.yaml -o openapi.yaml`
-- **外部への `$ref`**（別ファイルや URL）: 先に 1 ファイルにまとめる。例: `npx @redocly/cli bundle openapi.yaml -o bundled.yaml`
+- **Swagger 2.0**: 先に変換する。例: `npx swagger2openapi@7.0.8 old.yaml -o openapi.yaml`
+- **外部への `$ref`**（別ファイルや URL）: 先に 1 ファイルにまとめる。例: `npx @redocly/cli@2.85.0 bundle openapi.yaml -o bundled.yaml`
 - **パラメータ**（query / path / header）: 選べるのはリクエストとレスポンスのボディだけ。パラメータの値が必要なら、そのスキーマを JSON ファイルに写して `json-schema` サブコマンドを使う。
