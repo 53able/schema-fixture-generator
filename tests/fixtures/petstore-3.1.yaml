@@ -1,0 +1,14 @@
+openapi: 3.1.0
+info: { title: Petstore, version: 1.0.0 }
+paths: {}
+components:
+  schemas:
+    Pet:
+      type: object
+      required: [id, name, weightKg]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string, minLength: 1 }
+        nickname: { type: [string, "null"] }
+        weightKg: { type: integer, exclusiveMinimum: 5, maximum: 7 }
+        bornOn: { type: string, format: date }

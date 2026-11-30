@@ -1,0 +1,62 @@
+openapi: 3.0.3
+info: { title: Petstore, version: 1.0.0 }
+paths:
+  /pets:
+    post:
+      requestBody:
+        $ref: "#/components/requestBodies/NewPet"
+      responses:
+        "201":
+          description: created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Pet" }
+  /pets/{id}:
+    get:
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Pet" }
+        "404":
+          $ref: "#/components/responses/NotFound"
+components:
+  requestBodies:
+    NewPet:
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Pet" }
+  responses:
+    NotFound:
+      description: not found
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+  schemas:
+    Pet:
+      type: object
+      required: [id, name, owner, weightKg, secret]
+      additionalProperties: false
+      properties:
+        id: { type: integer, format: int64, readOnly: true }
+        name: { type: string, minLength: 1, example: Pochi }
+        nickname: { type: string, nullable: true }
+        weightKg: { type: integer, minimum: 5, maximum: 7, exclusiveMinimum: true }
+        secret: { type: string, minLength: 8, writeOnly: true }
+        status: { type: string, enum: [available, sold], nullable: true }
+        owner: { $ref: "#/components/schemas/Owner" }
+    Owner:
+      type: object
+      required: [email]
+      properties:
+        email: { type: string, format: email }
+        pets:
+          type: array
+          items: { $ref: "#/components/schemas/Pet" }
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: integer }
+        message: { type: string }

@@ -1,0 +1,17 @@
+{
+  "name": "schema-fixture-generator-scripts",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@faker-js/faker": "10.6.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "json-schema-faker": "0.6.4",
+    "tsx": "4.23.15",
+    "yaml": "2.9.1"
+  }
+}

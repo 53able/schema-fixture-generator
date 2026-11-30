@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: zod-refined-order-fixtures
+expected_outcome: |
+  fixtures/orders.json に OrderSchema の検証に通る 30 件の JSON 配列が作られる。
+context:
+  scaffold_script: place-files.sh

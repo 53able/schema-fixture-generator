@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: zod-realistic-japanese-customers
+expected_outcome: |
+  demo/customers.json に CustomerSchema に通る 8 件が作られ、氏名と市区町村が日本語の自然な値になっている。
+context:
+  scaffold_script: place-files.sh
