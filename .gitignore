@@ -1,3 +1,6 @@
 node_modules/
 .omc/
+/.omx/
+/.omx-state-locks/
+/.omx-state-locks.identity.json
 *-workspace/
