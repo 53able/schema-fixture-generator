@@ -8,21 +8,30 @@ Zod スキーマや OpenAPI ドキュメントから、[json-schema-faker](https
 
 ## インストール
 
-Node.js 22.18 以上が必要（CLI は TypeScript の `.mts` で、Node がビルドなしで直接実行する）。
+[skills](https://github.com/vercel-labs/skills) CLI でインストールする。Node.js 22.20 以上が必要。skills CLI の要件が 22.20 以上、このスキルの CLI の要件が 22.18 以上のため、高いほうに合わせる。
 
 ```bash
-# スキルを配置（ユーザー全体で使う場合。プロジェクト単位なら .claude/skills/ へ）
-cp -R skills/schema-fixture-generator ~/.claude/skills/schema-fixture-generator
-
-# 依存をインストール
-npm ci --prefix ~/.claude/skills/schema-fixture-generator/scripts
+npx skills add 53able/schema-fixture-generator -g
 ```
+
+インストール先のエージェントは対話形式で選ぶ。
+
+スキルの CLI が使う依存（json-schema-faker など）は、初回利用時にエージェントが `npm ci` でインストールする。`npx skills add` はファイルを配置するだけで依存をインストールしないため、依存がない状態で CLI を実行すると、CLI がインストール用のコマンドを表示し、エージェントがそれを実行する。初回だけネットワーク接続が必要で、エージェントからコマンドの実行許可を求められる。`npx skills update` で更新したあとも同じ流れで入れ直す。
+
+事前に手動でインストールしておく場合は、次を実行する（Claude Code の場合）。
+
+```bash
+npm ci --prefix "$(realpath ~/.claude/skills/schema-fixture-generator)/scripts"
+```
+
+- 複数のエージェントを選ぶと、実体は `~/.agents/skills/schema-fixture-generator` に置かれ、各エージェントのディレクトリにはそこへのシンボリックリンクが作られる。npm はシンボリックリンクのパスでは `npm ci` に失敗するので、`realpath` で実体のパスにしてから渡す。Claude Code 以外のエージェントだけを選んだ場合は、`~/.claude/skills` をそのエージェントのスキルのディレクトリに読み替える。
+- 依存はスキルのディレクトリ内の `scripts/node_modules` に入る。そのため `npx skills list` と `npx skills check` は、このスキルを「ロックファイルと差分あり（modified / local changes）」と表示する。動作には影響しない。
 
 ## 使い方
 
 エージェントに「`src/schemas/user.ts` の User からテストデータを 10 件作って」「`GET /pets/{id}` のモックレスポンスが欲しい」のように依頼する。
 
-スキルが使う CLI は単体でも実行できる。
+スキルが使う CLI は単体でも実行できる。以下は、このリポジトリを clone して「開発」の手順で依存を入れたあと、テスト用のフィクスチャで動かす例。インストール済みのスキルで動かす場合は、`G` をインストール先のパス（例: `.claude/skills/schema-fixture-generator/scripts/generate.mts`）にする。
 
 ```bash
 G=skills/schema-fixture-generator/scripts/generate.mts
